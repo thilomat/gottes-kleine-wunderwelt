@@ -2,6 +2,19 @@
 
 Eine liebevolle interaktive Kinderbibel mit dem Schäfchen Lumi. Die aktuelle Fassung umfasst 19 Geschichten aus dem Alten und Neuen Testament, 124 Szenen und 136 Illustrationen im Gouache-/Aquarell-Kinderbuchstil. Sie orientiert sich an der Lutherbibel und ist evangelisch geprägt.
 
+## Als Web-App auf dem Handy installieren
+
+[Wunderwelt öffnen](https://thilomat.github.io/gottes-kleine-wunderwelt/)
+
+1. Die Website in Safari auf dem iPhone öffnen.
+2. **Teilen** → **Zu Home-Bildschirm hinzufügen** → **Als Web-App öffnen** → **Hinzufügen**.
+3. Über das neue App-Symbol einmal mit Internetverbindung starten und warten, bis oben **Offline bereit** angezeigt wird.
+4. Zum Test den Flugmodus einschalten und die App über das App-Symbol erneut öffnen.
+
+Die Web-App speichert alle 136 Illustrationen, Geschichten, Spiele sowie die Programmdateien im Browser-Cache. Auch der Gebetsgarten und das Entdeckeralbum funktionieren offline. Die Speicheranzeige prüft die Vollständigkeit; bei unterbrochenem Download ist ein erneuter Versuch möglich. Wenn iOS Website-Daten entfernt oder der Cache manuell gelöscht wurde, muss der Download wiederholt werden. Die Vorlesefunktion benötigt eine lokal verfügbare deutsche Systemstimme; Online-Stimmen brauchen Internet.
+
+GitHub Pages dient die statischen Dateien aus dem Root-Verzeichnis des `main`-Branches aus. Bei Änderungen an Geschichten, Bildern oder Design bitte beide Build-Skripte ausführen: `node build-pages.mjs` aktualisiert die Pages-Startseite und den versionierten Offline-Dateikatalog, `node build-inline.mjs` erstellt weiterhin die eigenständige Offline-HTML. Die Pages-Dateien werden eingecheckt, die große Inline-Datei wird lokal gebaut. Updates werden vollständig heruntergeladen, bevor die neue Version aktiviert wird; ein geöffnetes Spiel wird nicht automatisch neu geladen.
+
 ## Lokal starten
 
 Node.js (ab Version 18) genügt; keine npm-Pakete, API-Schlüssel oder externen Dienste sind erforderlich.

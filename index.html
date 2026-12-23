@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e6f1e4"><meta name="description" content="Eine liebevolle interaktive Bibelwelt für Kinder."><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Wunderwelt"><title>Gottes kleine Wunderwelt</title><link rel="apple-touch-icon" href="dist/icon-192.png"><link rel="icon" href="dist/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="dist/style.css"><link rel="stylesheet" href="pages-offline.css">
+</head>
+<body>
+<header><button class="brand" id="home" aria-label="Startseite"><span class="brand-icon">☀</span><span>Gottes kleine<br><strong>Wunderwelt</strong></span></button><nav aria-label="Menü"><button id="gardenNav"><span>🌷</span><small>Gebetsgarten</small></button><button id="albumNav"><span>📖</span><small>Album</small></button><button id="parentNav" aria-label="Elternbereich"><span>⚙</span><small>Eltern</small></button></nav></header>
+<details class="offline-panel" id="offlinePanel" data-state="loading">
+<summary><span class="offline-indicator" aria-hidden="true"></span><span id="offlineLabel" role="status" aria-live="polite">Offline wird vorbereitet …</span></summary>
+<div class="offline-content"><p id="offlineMessage">Bitte bleibe online, bis alle Inhalte heruntergeladen sind.</p>
+<progress id="offlineProgress" aria-label="Offline-Download"></progress>
+<button id="offlineRetry" class="offline-retry" hidden>Erneut versuchen</button>
+<button id="offlineRefresh" class="offline-retry" hidden>Update jetzt öffnen</button>
+<p class="offline-help"><strong>Auf dem iPhone installieren:</strong> In Safari „Teilen“ → „Zum Home-Bildschirm“ → als Web-App öffnen. Öffne die installierte App einmal online, bis „Offline bereit“ angezeigt wird. Offline funktionieren lokale Vorlesestimmen, sofern sie auf dem Gerät verfügbar sind; Online-Stimmen brauchen Internet.</p></div></details>
+<main id="app"></main><footer><span>Mit Liebe zum Entdecken.</span><button id="sourceNav">Für Eltern · Quellen</button></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="pages-assets.js"></script>
+<script src="dist/app.js"></script>
+<script src="pages-offline.js"></script>
+</body></html>

@@ -4,3 +4,5 @@
 - Bilder als komprimierte JPEGs in `src/scene-images/` ablegen. `dist/app.js` enthält die Szenen und Bildzuordnungen, `dist/style.css` das Design und `src/index.template.html` die HTML-Vorlage. Nach Änderungen `node build-inline.mjs` ausführen; Bilder und Quellen müssen in `dist/index.html` eingebettet bleiben. Cache-Version in `dist/sw.js` bei Veröffentlichung erhöhen.
 - Neue Geschichten kindgerecht, inhaltlich bibelnah und als Nacherzählungen kennzeichnen; Ausschmückungen im Elternbereich kenntlich machen. Bestehende Gebete, Fortschritte, Einstellungen und Story-IDs beibehalten.
 - Bildzuordnungen, Bildanzeige, Interaktion und kleine Hotspots vor Veröffentlichung prüfen.
+
+- Für GitHub Pages zusätzlich nach jeder Änderung `node build-pages.mjs` ausführen; `index.html` und `pages-assets.js` mitversionieren. Der Pages-Service-Worker lädt sämtliche Assets vorab und bestätigt vollständigen Offline-Speicher. Versionswechsel dürfen einen laufenden Geschichtenbesuch nicht ungefragt neu laden.
