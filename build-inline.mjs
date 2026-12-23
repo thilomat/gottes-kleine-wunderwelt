@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+const root=new URL('./',import.meta.url);
+const read=p=>fs.readFileSync(new URL(p,root),'utf8');
+const ims={};
+for(const name of fs.readdirSync(new URL('src/scene-images/',root)))if(name.endsWith('.jpg'))ims[name.slice(0,-4)]='data:image/jpeg;base64,'+fs.readFileSync(new URL('src/scene-images/'+name,root)).toString('base64');
+const required=['share-bread','share-fish','share-stone','share-manna',...['abraham','joseph','mosesbaby','exodus','easter','pentecost'].flatMap(s=>Array.from({length:6},(_,i)=>s+'-'+i)),...['sheep','samaritan','daniel','jonah','david','prodigal'].flatMap(s=>Array.from({length:6},(_,i)=>s+'-'+i)),...['storm','loaves','zacchaeus'].flatMap(s=>Array.from({length:6},(_,i)=>s+'-'+i)),'wimmel','lumi-avatar','memory-lion','memory-elephant','memory-giraffe',...['creation','noah','jesus','christmas'].flatMap(s=>Array.from({length:4},(_,i)=>s+'-extra-'+i)),'cover-creation','cover-noah','cover-jesus','cover-christmas',...['creation','noah','jesus'].flatMap(s=>Array.from({length:4},(_,i)=>s+'-'+i)),...Array.from({length:5},(_,i)=>'christmas-'+i)];
+for(const key of required)if(!ims[key])throw Error('Missing illustration: '+key);
+let page=read('src/index.template.html').replace('<link rel="stylesheet" href="style.css">',()=>'<style>'+read('dist/style.css')+'</style>').replace('<script src="app.js"></script>',()=>'<script>window.WUNDER_IMAGES='+JSON.stringify(ims)+';</script>\n<script>'+read('dist/app.js')+'</script>');
+fs.writeFileSync(new URL('dist/index.html',root),page);
+console.log('Embedded',Object.keys(ims).length,'illustrations;',Buffer.byteLength(page),'bytes');

@@ -1,0 +1,6 @@
+# Die eigenständige Offline-HTML-Datei wird aus den versionierten Quellen gebaut.
+/dist/index.html
+/.openai/
+/node_modules/
+.env
+.env.*
