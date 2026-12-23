@@ -8,3 +8,5 @@
 - Für GitHub Pages zusätzlich nach jeder Änderung `node build-pages.mjs` ausführen; `index.html` und `pages-assets.js` mitversionieren. Der Pages-Service-Worker lädt sämtliche Assets vorab und bestätigt vollständigen Offline-Speicher. Versionswechsel dürfen einen laufenden Geschichtenbesuch nicht ungefragt neu laden.
 
 - Für jede Geschichte ein niedliches, einfaches A4-Ausmalmotiv unter `src/coloring-images/<story-id>.png` erstellen. Dafür die gesonderten Originalstil-Referenzen in BILDSTIL.md verwenden. Malbuch mit `python build-coloring-pdf.py` regenerieren, anschließend beide Web-Builds und `node tests/offline.mjs` ausführen. Die PDF und alle Vorlagen müssen offline verfügbar sein.
+
+- Die Jahresreise enthält 52 eindeutige Geschichten pro ISO-Jahr; bewegliche Kirchenfeste berechnen und in 53-Wochen-Jahren eine freie Entdeckerwoche anbieten. Redaktionelle Inhalte in `src/year-stories.txt`, `src/year-depth.txt`, `src/year-hotspots.txt` pflegen; `node build-year-content.mjs` vor den übrigen Build-Skripten ausführen. Altersvertiefungen dürfen nicht als wörtliche Bibelzitate ausgegeben werden. Vor Veröffentlichung Kalender-, Alters- und Offline-Tests ausführen.

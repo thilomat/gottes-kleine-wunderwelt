@@ -1,0 +1,33 @@
+eden|80,73,Ein Reh kommt zum Wasser.|19,27,Der Baum trägt viele Früchte. In der Erzählung setzt Gott eine Grenze.|75,82,Adam und Eva machen sich auf einen neuen Weg.
+babel|30,76,Aus Lehm werden feste Ziegel gemacht.|62,29,Der Turm wächst immer höher.|79,79,Die Menschen ziehen in verschiedene Richtungen.
+jacobdream|70,81,Jakob ist lange unterwegs.|75,24,Im Traum führt eine Treppe bis zum Himmel.|58,76,Jakob stellt den Stein zur Erinnerung auf.
+jacobreunion|75,83,Jakob hat seine Familie mitgebracht.|35,65,Esau geht seinem Bruder entgegen.|58,87,Die Brüder schließen Frieden.
+joshua|76,65,Der Jordan ist ein Fluss.|57,38,Die Priester tragen die Bundeslade.|67,71,Die Steine erinnern an den Weg durch den Fluss.
+ruth|75,78,Ruth geht mit Noomi in eine neue Heimat.|58,81,Auf dem Feld wächst goldenes Getreide.|23,83,Ruth bringt Noomi Getreide mit.
+samuel|43,80,Eine kleine Öllampe leuchtet.|72,78,Eli zeigt Samuel wie er zuhören kann.|78,86,Samuel ist still und hört zu.
+davidfriend|62,72,David und Jonatan werden Freunde.|52,76,Jonatan schenkt David seinen Mantel.|69,85,Sie verabschieden sich und bleiben Freunde.
+solomon|74,25,Viele Menschen bauen an einem besonderen Haus.|52,35,Der Tempel hat ein großes Tor.|68,80,Salomo öffnet beim Beten seine Hände.
+elijahfood|73,22,Raben bringen Elia etwas zu essen.|68,79,Die Familie hat nur wenig Vorräte.|53,83,Die Frau teilt Brot mit Elia.
+elijahquiet|24,82,Elia darf sich ausruhen und stärken.|76,41,Elia sucht Schutz in der Nähe einer Höhle.|82,75,Elia hört ein leises Geräusch.
+elishaoil|73,84,Die Familie braucht Hilfe.|69,76,Die Nachbarn leihen ihnen viele Krüge.|64,82,Die Krüge füllen sich mit Öl.
+naaman|76,79,Naaman reist zu Elisa.|30,81,Naaman wäscht sich im Jordan.|57,80,Naaman kommt dankbar zurück.
+nehemiah|70,37,Die alte Mauer ist nicht mehr ganz.|50,84,Viele Hände bauen die Mauer zusammen.|76,85,Die Menschen feiern gemeinsam.
+esther|30,82,Ester erfährt dass ihr Volk bedroht ist.|78,82,Ester spricht mutig mit dem König.|77,84,Die Menschen bekommen eine gute Nachricht.
+egyptflight|24,81,Josef wird im Traum gewarnt.|57,81,Die Familie reist in ein anderes Land.|77,21,In Ägypten gibt es einen sicheren Ort.
+templeboy|73,28,Die Familien ziehen zum Fest nach Jerusalem.|74,84,Maria und Josef suchen Jesus.|69,84,Jesus hört den Lehrern zu.
+baptism|73,78,Johannes tauft Menschen im Jordan.|51,16,Eine Taube ist das Bild für Gottes Geist.|79,85,Jesus macht sich auf seinen Weg.
+temptation|74,83,In der Wüste gibt es trockene Steine.|66,82,Jesus denkt über Gottes Worte nach.|80,45,Jesus bleibt Gott treu.
+fishers|55,82,Die Fischer flicken ihre Netze.|73,84,Jesus lädt die Fischer ein.|22,83,Die Boote bleiben am Ufer zurück.
+cana|50,83,Die Gäste feiern eine Hochzeit.|69,83,Die Diener füllen die großen Gefäße.|76,83,Die Gäste können weiter feiern.
+paralytic|46,78,Vier Freunde tragen ihren Freund zu Jesus.|57,27,Die Freunde finden einen neuen Weg durch das Dach.|65,82,Der Mann trägt seine Matte selbst.
+well|55,80,Am Brunnen kann man Wasser holen.|46,80,Jesus spricht freundlich mit der Frau.|67,81,Die Frau erzählt im Dorf von Jesus.
+mustard|54,72,Jesus erzählt vom kleinen Senfkorn.|60,85,Ein kleiner Samen kommt in die Erde.|74,33,Vögel finden Platz in der großen Pflanze.
+rock|65,83,Jesus erzählt ein Gleichnis.|54,82,Ein Haus steht auf festem Fels.|70,82,Das Haus auf dem Felsen bleibt stehen.
+walkingwater|50,76,Die Jünger fahren in einem Boot.|50,70,Jesus hält Petrus fest.|65,81,Die Freunde sind wieder im Boot.
+martha|74,76,Marta lädt Jesus ins Haus ein.|67,79,Marta bereitet Essen vor und Maria hört zu.|57,82,Jesus hört beiden Schwestern zu.
+lepers|73,83,Die Menschen rufen Jesus um Hilfe.|63,79,Sie gehen voller Freude weiter.|56,80,Einer kommt zurück und sagt Danke.
+blind|62,78,Bartimäus ruft nach Jesus.|50,81,Jesus fragt Bartimäus was er braucht.|70,84,Bartimäus geht mit Jesus.
+thomas|72,81,Thomas hört die Nachricht von Ostern.|55,80,Thomas begegnet Jesus.|70,85,Thomas freut sich mit den Freunden.
+philip|71,80,Der Reisende liest eine Schriftrolle.|55,79,Philippus erklärt ihm die Schrift.|56,84,Philippus tauft den Reisenden.
+paulcall|75,80,Saulus reist nach Damaskus.|70,19,Ein heller Lichtschein umgibt Saulus.|65,83,Hananias hilft Saulus.
+lydia|64,77,Lydias Stoffe haben eine besondere Farbe.|45,86,Lydia und ihr Haus lassen sich taufen.|62,82,Lydia lädt ihre Gäste ein.

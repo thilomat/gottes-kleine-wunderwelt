@@ -57,14 +57,14 @@ function makeWorker(){
 const first=makeWorker();
 const manifestAssets=Array.from(first.ctx.WUNDER_PAGES_ASSETS);
 assert.equal(manifestAssets.length,new Set(manifestAssets).size);
-assert.equal(manifestAssets.length,165);
+assert.equal(manifestAssets.length,297);
 assert.ok(manifestAssets.includes('Wunderwelt_Ausmalbuch_A4.pdf'));
 assert.equal(first.ctx.WUNDER_COLORING_PDF,'./Wunderwelt_Ausmalbuch_A4.pdf');
-assert.equal(Object.keys(first.ctx.WUNDER_IMAGES).length,155);
+assert.equal(Object.keys(first.ctx.WUNDER_IMAGES).length,287);
 for(const rel of manifestAssets)assert.ok((await fs.stat(path.join(project,rel))).isFile());
 const rows=vm.runInNewContext(app.slice(app.indexOf('const H='),app.indexOf('function escapeHtml'))+'\nstories');
-assert.equal(rows.length,19);
-assert.equal(rows.reduce((n,x)=>n+x.scenes.length,0),124);
+assert.equal(rows.length,52);
+assert.equal(rows.reduce((n,x)=>n+x.scenes.length,0),223);
 for(const row of rows){
   assert.ok(first.ctx.WUNDER_IMAGES[row.cover||'cover-'+row.id]);
   assert.ok(first.ctx.WUNDER_IMAGES['color-'+row.id]);
@@ -108,7 +108,7 @@ await interrupted.emit('install');await interrupted.emit('activate');
 assert.equal((await interrupted.status()).ready,true);
 await interrupted.emit('message',{data:{type:'WUNDER_ACTIVATE_UPDATE'}});
 assert.ok(interrupted.skipped);
-console.log('PASS:',manifestAssets.length,'assets byte-identical offline; 19 stories / 124 scenes; interruption, repair and offline scope tested.');
+console.log('PASS:',manifestAssets.length,'assets byte-identical offline; 52 stories / 223 scenes; interruption, repair and offline scope tested.');
 
 const flood=vm.runInNewContext(app.slice(app.indexOf('function floodColor('),app.indexOf('function printColorSheet('))+'\nfloodColor');
 const mask=new Uint8Array(15); for(let y=0;y<3;y++)mask[y*5+2]=1;
@@ -122,4 +122,27 @@ assert.ok(app.includes('printColorSheet(src,item.name)'));
 assert.ok(app.includes('printColorSheet(highRes(),item.name)'));
 const css=await fs.readFile(path.join(project,'dist/style.css'),'utf8');
 assert.ok(css.includes('@page{size:A4 landscape;margin:10mm}'));
-console.log('PASS: 19 coloring pages and PDF present, flood fill barrier and recoloring tested, print styles present.');
+console.log('PASS: 52 coloring pages and PDF present, flood fill barrier and recoloring tested, print styles present.');
+
+const calendarCode=app.slice(app.indexOf('const ageNames='),app.indexOf('let journeyContext='));
+const ctx=vm.createContext({opts:{journeyAge:4}});
+vm.runInContext(calendarCode,ctx);
+const years=vm.runInContext('Array.from({length:200},(_,i)=>1900+i).map(y=>({y,schedule:yearSchedule(y)}))',ctx);
+for(const {y,schedule} of years){
+ const ids=schedule.map(w=>w.id).filter(Boolean);
+ assert.equal(ids.length,52);assert.equal(new Set(ids).size,52);
+ assert.deepEqual([...ids].sort(),Array.from(rows,x=>x.id).sort());
+ assert.ok([52,53].includes(schedule.length));assert.equal(schedule.filter(w=>w.free).length,schedule.length-52);
+}
+assert.equal(vm.runInContext('localDateKey(easterSunday(2027))',ctx),'2027-03-28');
+assert.equal(vm.runInContext('localDateKey(easterSunday(2028))',ctx),'2028-04-16');
+assert.equal(vm.runInContext('yearSchedule(2027).find(w=>w.id==="christmas").number',ctx),51);
+assert.equal(vm.runInContext('journeyAge(new Date(2027,11,23))',ctx),4);
+vm.runInContext('opts={journeyAge:4,journeyStart:"2026-12-23",journeyAuto:true}',ctx);
+assert.equal(vm.runInContext('journeyAge(new Date(2027,11,22))',ctx),4);
+assert.equal(vm.runInContext('journeyAge(new Date(2027,11,23))',ctx),5);
+assert.equal(vm.runInContext('journeyAge(new Date(2040,11,23))',ctx),10);
+const notes=vm.runInNewContext(app.slice(app.indexOf('const H='),app.indexOf('function escapeHtml'))+'\nyearDepth');
+assert.equal(Object.keys(notes).length,52);
+for(const d of Object.values(notes)){assert.equal(d.notes.length,6);assert.ok(d.notes.every(Boolean));assert.ok(d.task&&d.prayer&&d.message)}
+console.log('PASS: 200 ISO calendars; 52 unique stories; festival anchors; 312 age notes; annual age progression.');

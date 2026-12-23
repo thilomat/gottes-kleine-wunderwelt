@@ -1,9 +1,13 @@
 import fs from 'node:fs';
+import vm from 'node:vm';
 const root=new URL('./',import.meta.url);
 const read=p=>fs.readFileSync(new URL(p,root),'utf8');
 const ims={};
 for(const name of fs.readdirSync(new URL('src/scene-images/',root)))if(name.endsWith('.jpg'))ims[name.slice(0,-4)]='data:image/jpeg;base64,'+fs.readFileSync(new URL('src/scene-images/'+name,root)).toString('base64');
-const colors=['creation','noah','abraham','joseph','mosesbaby','exodus','david','daniel','jonah','christmas','storm','loaves','samaritan','sheep','prodigal','jesus','zacchaeus','easter','pentecost'];
+const script=read('dist/app.js');
+const stories=vm.runInNewContext(script.slice(script.indexOf('const H='),script.indexOf('function escapeHtml'))+'\nstories');
+const colors=stories.map(s=>s.id);
+for(const story of stories)for(const id of [story.cover||'cover-'+story.id,...story.scenes.flatMap(x=>[x.img,x.calmImg].filter(Boolean))])if(!ims[id])throw Error('Missing scene image: '+id);
 for(const id of colors)ims['color-'+id]='data:image/png;base64,'+fs.readFileSync(new URL('src/coloring-images/'+id+'.png',root)).toString('base64');
 const pdf='data:application/pdf;base64,'+fs.readFileSync(new URL('Wunderwelt_Ausmalbuch_A4.pdf',root)).toString('base64');
 const required=['share-bread','share-fish','share-stone','share-manna',...['abraham','joseph','mosesbaby','exodus','easter','pentecost'].flatMap(s=>Array.from({length:6},(_,i)=>s+'-'+i)),...['sheep','samaritan','daniel','jonah','david','prodigal'].flatMap(s=>Array.from({length:6},(_,i)=>s+'-'+i)),...['storm','loaves','zacchaeus'].flatMap(s=>Array.from({length:6},(_,i)=>s+'-'+i)),'wimmel','lumi-avatar','memory-lion','memory-elephant','memory-giraffe',...['creation','noah','jesus','christmas'].flatMap(s=>Array.from({length:4},(_,i)=>s+'-extra-'+i)),'cover-creation','cover-noah','cover-jesus','cover-christmas',...['creation','noah','jesus'].flatMap(s=>Array.from({length:4},(_,i)=>s+'-'+i)),...Array.from({length:5},(_,i)=>'christmas-'+i)];

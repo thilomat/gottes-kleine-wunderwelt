@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import vm from 'node:vm';
 import {createHash} from 'node:crypto';
 const root=new URL('./',import.meta.url);
 const read=p=>fs.readFileSync(new URL(p,root),'utf8');
@@ -6,7 +7,11 @@ const write=(p,v)=>fs.writeFileSync(new URL(p,root),v);
 const imgs=fs.readdirSync(new URL('src/scene-images/',root)).filter(p=>p.endsWith('.jpg')).sort();
 const map=Object.fromEntries(imgs.map(file=>[file.slice(0,-4),'./src/scene-images/'+file]));
 const coloring=fs.readdirSync(new URL('src/coloring-images/',root)).filter(p=>p.endsWith('.png')).sort();
-const expectedColorIds=['creation','noah','abraham','joseph','mosesbaby','exodus','david','daniel','jonah','christmas','storm','loaves','samaritan','sheep','prodigal','jesus','zacchaeus','easter','pentecost'];
+const script=read('dist/app.js');
+const stories=vm.runInNewContext(script.slice(script.indexOf('const H='),script.indexOf('function escapeHtml'))+'\nstories');
+const expectedColorIds=stories.map(s=>s.id);
+if(stories.length!==52||new Set(expectedColorIds).size!==52)throw Error('Missing stories');
+for(const story of stories)for(const id of [story.cover||'cover-'+story.id,...story.scenes.flatMap(x=>[x.img,x.calmImg].filter(Boolean))])if(!map[id])throw Error('Missing scene image: '+id);
 for(const id of expectedColorIds)if(!coloring.includes(id+'.png'))throw Error('Missing coloring page: '+id);
 for(const file of coloring)map['color-'+file.slice(0,-4)]='./src/coloring-images/'+file;
 const pdf='Wunderwelt_Ausmalbuch_A4.pdf';

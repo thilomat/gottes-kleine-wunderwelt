@@ -1,14 +1,16 @@
 """Generate the printable A4 coloring book (requires Pillow and reportlab)."""
 from pathlib import Path
-import re
+import subprocess
+import json
 from PIL import Image
 from reportlab.lib.pagesizes import A4, landscape
 from reportlab.lib.units import mm
 from reportlab.pdfgen import canvas
 
 root = Path(__file__).resolve().parent
-stories = re.findall(r"\{id:'([^']+)',name:'([^']+)'", (root / "dist/app.js").read_text(encoding="utf-8").split("function escapeHtml")[0])
-assert len(stories) == 19, "Review the story list when adding stories."
+js = "const fs=require('fs'),vm=require('vm'),s=fs.readFileSync('dist/app.js','utf8');console.log(JSON.stringify(vm.runInNewContext(s.slice(s.indexOf('const H='),s.indexOf('function escapeHtml'))+'\\nstories').map(x=>[x.id,x.name])));"
+stories = json.loads(subprocess.check_output(["node", "-e", js], cwd=root, text=True))
+assert len(stories) == 52 and len(set(x[0] for x in stories)) == 52, "Story list invalid." 
 out = root / "Wunderwelt_Ausmalbuch_A4.pdf"
 w, h = landscape(A4)
 pdf = canvas.Canvas(str(out), pagesize=(w, h), pageCompression=1)
