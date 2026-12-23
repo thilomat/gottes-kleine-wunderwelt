@@ -1,6 +1,6 @@
 # Gottes kleine Wunderwelt
 
-Eine liebevolle interaktive Kinderbibel mit dem Schäfchen Lumi. Die aktuelle Fassung umfasst 19 Geschichten aus dem Alten und Neuen Testament, 124 Szenen und 136 Illustrationen im Gouache-/Aquarell-Kinderbuchstil. Sie orientiert sich an der Lutherbibel und ist evangelisch geprägt.
+Eine liebevolle interaktive Kinderbibel mit dem Schäfchen Lumi. Die aktuelle Fassung umfasst 19 Geschichten aus dem Alten und Neuen Testament, 124 Szenen und 136 Illustrationen im Gouache-/Aquarell-Kinderbuchstil sowie 19 niedliche Ausmalbilder. Sie orientiert sich an der Lutherbibel und ist evangelisch geprägt.
 
 ## Als Web-App auf dem Handy installieren
 
@@ -11,9 +11,18 @@ Eine liebevolle interaktive Kinderbibel mit dem Schäfchen Lumi. Die aktuelle Fa
 3. Über das neue App-Symbol einmal mit Internetverbindung starten und warten, bis oben **Offline bereit** angezeigt wird.
 4. Zum Test den Flugmodus einschalten und die App über das App-Symbol erneut öffnen.
 
-Die Web-App speichert alle 136 Illustrationen, Geschichten, Spiele sowie die Programmdateien im Browser-Cache. Auch der Gebetsgarten und das Entdeckeralbum funktionieren offline. Die Speicheranzeige prüft die Vollständigkeit; bei unterbrochenem Download ist ein erneuter Versuch möglich. Wenn iOS Website-Daten entfernt oder der Cache manuell gelöscht wurde, muss der Download wiederholt werden. Die Vorlesefunktion benötigt eine lokal verfügbare deutsche Systemstimme; Online-Stimmen brauchen Internet.
+Die Web-App speichert alle 136 Illustrationen, 19 Ausmalbilder, das DIN-A4-Malbuch, Geschichten, Spiele sowie die Programmdateien im Browser-Cache. Auch der Gebetsgarten und das Entdeckeralbum funktionieren offline. Die Speicheranzeige prüft die Vollständigkeit; bei unterbrochenem Download ist ein erneuter Versuch möglich. Wenn iOS Website-Daten entfernt oder der Cache manuell gelöscht wurde, muss der Download wiederholt werden. Die Vorlesefunktion benötigt eine lokal verfügbare deutsche Systemstimme; Online-Stimmen brauchen Internet.
 
 GitHub Pages dient die statischen Dateien aus dem Root-Verzeichnis des `main`-Branches aus. Bei Änderungen an Geschichten, Bildern oder Design bitte beide Build-Skripte ausführen: `node build-pages.mjs` aktualisiert die Pages-Startseite und den versionierten Offline-Dateikatalog, `node build-inline.mjs` erstellt weiterhin die eigenständige Offline-HTML. Die Pages-Dateien werden eingecheckt, die große Inline-Datei wird lokal gebaut. Updates werden vollständig heruntergeladen, bevor die neue Version aktiviert wird; ein geöffnetes Spiel wird nicht automatisch neu geladen.
+
+## Malwerkstatt
+Pro Geschichte gibt es ein einfaches Ausmalmotiv mit dicken schwarzen Linien. In der Malwerkstatt kann man Flächen füllen, mit dem Finger malen, bis zu sechs Änderungen rückgängig machen und die Bilder speichern. Zeichnungen bleiben auf dem jeweiligen Gerät.
+- „Vorlage drucken“: Schwarz-Weiß-Vorlage auf A4 im Querformat, mit 10 mm Druckrand.
+- „Buntes Bild drucken“: das selbst gemalte Bild auf Papier.
+- [Alle 19 Ausmalbilder als A4-PDF](Wunderwelt_Ausmalbuch_A4.pdf): jede Geschichte auf einer eigenen Seite; offline verfügbar, sobald die App vollständig geladen ist.
+- „Vorlage speichern“ und „Bild speichern“ speichern PNG-Dateien.
+
+Zum Regenerieren des Malbuchs nach neuen Motiven: `python build-coloring-pdf.py` (Pillow und reportlab). Danach beide Web-Builds ausführen.
 
 ## Lokal starten
 
@@ -33,7 +42,10 @@ Die eigenständige HTML-Datei wird stets frisch aus den Quelldateien gebaut und 
 - `dist/style.css` – Gestaltung und responsive Oberfläche
 - `dist/sw.js`, `dist/manifest.json`, Icons – Offline-/PWA-Unterstützung
 - `src/index.template.html` – HTML-Vorlage
-- `src/scene-images/` – sämtliche Bilddateien als komprimierte JPEGs
+- `src/scene-images/` – Geschichtenillustrationen als komprimierte JPEGs
+- `src/coloring-images/` – 19 Schwarz-Weiß-Ausmalmotive
+- `src/style-references/` – Originalbilder der ersten Fassung als Referenz für die Malwerkstatt
+- `Wunderwelt_Ausmalbuch_A4.pdf` – druckfertiges Malbuch im Querformat
 - `build-inline.mjs` – erstellt die vollständige Offline-HTML-Datei
 - `BILDSTIL.md` – verbindlicher Bildstil und Figurenreferenzen
 - `AGENTS.md` – Hinweise für die weitere Entwicklung

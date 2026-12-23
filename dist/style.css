@@ -61,3 +61,48 @@ img.scene-art{aspect-ratio:auto;object-fit:contain}
 .testament-group{margin:0 0 28px}.testament-title{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:15px 2px 12px;border-bottom:1px solid #dfe3d3;padding-bottom:8px}.testament-title h3{margin:0;font-size:1.28rem;letter-spacing:-.03em}.testament-title span{font-size:.92rem;color:var(--muted)}.center-panel .testament-title{margin-top:20px}.center-panel .testament-title h3{font-size:1.2rem}
 .discovery-game{margin-top:14px}.discovery-items{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-top:8px}.discovery-items.coatcolors{grid-template-columns:repeat(4,minmax(0,1fr))}.discovery-items button{position:relative;min-width:0;min-height:44px;aspect-ratio:1;border:2px solid #e0d9c0;border-radius:13px;background:#fff9e9;display:grid;place-items:center;padding:4px;overflow:hidden}.discovery-items button[aria-pressed="true"]{border-color:#82a06c;background:#e6efce}.discovery-items button[aria-pressed="true"]::after{content:'✓';position:absolute;bottom:2px;right:2px;width:19px;height:19px;display:grid;place-items:center;font-size:.8rem;font-weight:800;border-radius:50%;color:#fff;background:#5d7e4f}.star-shape{color:#e0ac49;font-size:clamp(24px,5vw,36px);line-height:1;text-shadow:0 2px 0 #ab7d3b}.discovery-items.starcount button{background:#374a67;border-color:#63738e}.discovery-items.starcount button[aria-pressed="true"]{background:#52667c;border-color:#eed28e}.coat-swatch{display:block;width:100%;height:100%;border-radius:8px;background:var(--swatch);box-shadow:inset 0 0 0 2px #ffffff38;background-image:repeating-linear-gradient(45deg,transparent 0,transparent 3px,#ffffff0b 3px,#ffffff0b 5px)}.manna-piece{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
 .next-story-entry{width:100%;margin:16px 0 2px;padding:8px;display:flex;align-items:center;text-align:left;gap:12px;border:1px solid #d5dfc6;background:#eef3e0;border-radius:16px;box-shadow:0 3px 0 #dce5cd}.next-story-art{width:94px;aspect-ratio:3/2;object-fit:cover;border-radius:10px;flex:none}.next-story-entry span{min-width:0;flex:1;display:grid;gap:3px}.next-story-entry small{font-size:.77rem;color:var(--muted);font-weight:650}.next-story-entry strong{font-size:1.04rem;line-height:1.2}.next-story-entry i{font-style:normal;width:33px;height:33px;display:grid;place-items:center;flex:none;background:#67875e;color:white;border-radius:50%;font-size:.8rem}
+
+/* Story coloring book — big illustrated cards and touch-friendly tools. */
+.color-entry{display:flex;align-items:center;width:100%;text-align:left;gap:15px;margin:-10px 0 25px;padding:12px 15px;border:1px solid #e6decb;border-radius:20px;background:#fffdf6;box-shadow:0 3px 0 #e4e0d2}
+.color-entry-art{width:93px;aspect-ratio:1.41;object-fit:contain;background:white;border-radius:12px;border:1px solid #e8e4d7}
+.color-entry>div{flex:1}.color-entry strong{font-size:1.15rem;display:block}.color-entry small{display:block;color:var(--muted);font-size:.92rem;margin-top:3px;line-height:1.35}.color-entry>span{font-size:1.7rem}
+.quick:has(#quickGarden:only-child){grid-template-columns:1fr}
+.color-story-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:12px 0 24px}
+.color-story-card{padding:7px;min-width:0;background:#fffdf6;border:1px solid #e4e3d8;box-shadow:0 3px 0 #e8e5d7;border-radius:17px;text-align:center;overflow:hidden}
+.color-story-card strong{display:block;padding:9px 5px 7px;font-size:.98rem;line-height:1.2}
+.color-thumb{width:100%;aspect-ratio:1600/1131;object-fit:contain;display:block;border-radius:12px;background:white}
+.color-finish{width:100%;display:flex;align-items:center;gap:13px;justify-content:flex-start;margin:12px 0;padding:8px 14px;text-align:left}
+.color-finish-thumb{width:85px;aspect-ratio:1600/1131;object-fit:contain;border-radius:10px;background:white}
+.story-coloring{max-width:1070px}.story-coloring h1{font-size:clamp(22px,4vw,36px);line-height:1.1;margin:0}
+.paint-workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,280px);gap:18px;margin:14px 0 18px;align-items:start}
+.color-paper{background:white;border:2px solid #e3e0cf;border-radius:17px;overflow:hidden;padding:0;box-shadow:0 4px 0 #e8e5d7}
+.color-paper canvas{display:block;width:100%;height:auto;max-height:none;object-fit:contain;border:0;border-radius:0;touch-action:none;cursor:crosshair}
+.paint-tools{display:flex;flex-direction:column;gap:7px}
+.paint-mode{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.paint-mode button{min-height:48px;line-height:1.15;padding:6px;border:1px solid #dddcc9;border-radius:13px;background:#fffdf6;font-size:.9rem;font-weight:800}
+.paint-mode .selected{background:#e5efdc;border:2px solid #6b9357}
+.paint-hint{margin:5px 1px;color:var(--muted);font-size:.93rem;line-height:1.35}
+.story-coloring .palette{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:4px 0}
+.story-coloring .swatch{width:100%;aspect-ratio:1;min-width:39px;min-height:39px;border-radius:13px;border:2px solid #fff;background:var(--swatch);box-shadow:0 0 0 1px #bcbfb2}
+.story-coloring .swatch.selected{border:3px solid white;box-shadow:0 0 0 3px #436342}
+.paint-actions,.print-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.paint-actions button,.print-actions button{flex:1;min-width:120px;min-height:46px;font-size:.94rem;padding:9px 12px}
+.paint-actions button:disabled,.print-actions button:disabled{opacity:.55;cursor:not-allowed}
+.paint-save-status{font-size:.83rem;color:var(--muted);margin:2px 0;min-height:1.3em}
+#colorGallery{margin-top:8px;min-height:48px;font-size:1rem}
+#printSheet{display:none}
+@media(max-width:780px){.paint-workspace{grid-template-columns:1fr}.story-coloring .palette{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media(max-width:540px){.color-entry{gap:10px;padding:9px;margin:-11px 0 21px}.color-entry-art{width:76px}.color-entry strong{font-size:1.05rem}.color-entry small{font-size:.84rem}.color-entry>span{font-size:1.4rem}.color-story-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.color-story-card strong{font-size:.9rem}.story-coloring .palette{grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}.story-coloring .swatch{max-width:none;min-height:44px}.paint-actions,.print-actions{gap:7px}.paint-actions button,.print-actions button{flex-basis:45%;font-size:.88rem}.color-finish-thumb{width:72px}}
+@page{size:A4 landscape;margin:10mm}
+@media print{
+  :root,body{background:white!important;color:black!important}
+  body{margin:0!important;padding:0!important}
+  body>*:not(#printSheet){display:none!important}
+  #printSheet{display:block!important;text-align:center;width:100%;max-width:277mm;margin:0 auto}
+  #printSheet h1{font-family:Arial,sans-serif;font-size:15pt;font-weight:bold;margin:0 0 2mm}
+  #printSheet img{display:block;max-width:100%;width:auto;height:auto;max-height:177mm;margin:0 auto;object-fit:contain;break-inside:avoid}
+}
+
+.color-book-actions{display:grid;justify-items:center;gap:8px;margin:20px auto 16px}
+.color-book-actions button{max-width:100%;font-size:clamp(.95rem,2.4vw,1.08rem)}
+.color-book-actions small{color:var(--muted,#667768);font-size:.88rem}

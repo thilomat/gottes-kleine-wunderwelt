@@ -6,3 +6,5 @@
 - Bildzuordnungen, Bildanzeige, Interaktion und kleine Hotspots vor Veröffentlichung prüfen.
 
 - Für GitHub Pages zusätzlich nach jeder Änderung `node build-pages.mjs` ausführen; `index.html` und `pages-assets.js` mitversionieren. Der Pages-Service-Worker lädt sämtliche Assets vorab und bestätigt vollständigen Offline-Speicher. Versionswechsel dürfen einen laufenden Geschichtenbesuch nicht ungefragt neu laden.
+
+- Für jede Geschichte ein niedliches, einfaches A4-Ausmalmotiv unter `src/coloring-images/<story-id>.png` erstellen. Dafür die gesonderten Originalstil-Referenzen in BILDSTIL.md verwenden. Malbuch mit `python build-coloring-pdf.py` regenerieren, anschließend beide Web-Builds und `node tests/offline.mjs` ausführen. Die PDF und alle Vorlagen müssen offline verfügbar sein.

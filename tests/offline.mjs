@@ -57,13 +57,17 @@ function makeWorker(){
 const first=makeWorker();
 const manifestAssets=Array.from(first.ctx.WUNDER_PAGES_ASSETS);
 assert.equal(manifestAssets.length,new Set(manifestAssets).size);
-assert.equal(Object.keys(first.ctx.WUNDER_IMAGES).length,136);
+assert.equal(manifestAssets.length,165);
+assert.ok(manifestAssets.includes('Wunderwelt_Ausmalbuch_A4.pdf'));
+assert.equal(first.ctx.WUNDER_COLORING_PDF,'./Wunderwelt_Ausmalbuch_A4.pdf');
+assert.equal(Object.keys(first.ctx.WUNDER_IMAGES).length,155);
 for(const rel of manifestAssets)assert.ok((await fs.stat(path.join(project,rel))).isFile());
 const rows=vm.runInNewContext(app.slice(app.indexOf('const H='),app.indexOf('function escapeHtml'))+'\nstories');
 assert.equal(rows.length,19);
 assert.equal(rows.reduce((n,x)=>n+x.scenes.length,0),124);
 for(const row of rows){
   assert.ok(first.ctx.WUNDER_IMAGES[row.cover||'cover-'+row.id]);
+  assert.ok(first.ctx.WUNDER_IMAGES['color-'+row.id]);
   for(const scene of row.scenes){
     assert.ok(first.ctx.WUNDER_IMAGES[scene.img],scene.img);
     if(scene.calmImg)assert.ok(first.ctx.WUNDER_IMAGES[scene.calmImg]);
@@ -105,3 +109,17 @@ assert.equal((await interrupted.status()).ready,true);
 await interrupted.emit('message',{data:{type:'WUNDER_ACTIVATE_UPDATE'}});
 assert.ok(interrupted.skipped);
 console.log('PASS:',manifestAssets.length,'assets byte-identical offline; 19 stories / 124 scenes; interruption, repair and offline scope tested.');
+
+const flood=vm.runInNewContext(app.slice(app.indexOf('function floodColor('),app.indexOf('function printColorSheet('))+'\nfloodColor');
+const mask=new Uint8Array(15); for(let y=0;y<3;y++)mask[y*5+2]=1;
+const pixels=new Uint8ClampedArray(15*4).fill(255);
+assert.equal(flood(mask,pixels,5,3,0,0,[240,60,30]),6);
+assert.equal(pixels[0],240); assert.equal(pixels[3*4],255);
+assert.equal(flood(mask,pixels,5,3,2,1,[1,2,3]),0);
+assert.equal(flood(mask,pixels,5,3,1,1,[50,100,150]),6);
+assert.deepEqual(Array.from(pixels.slice(0,4)),[50,100,150,255]);
+assert.ok(app.includes('printColorSheet(src,item.name)'));
+assert.ok(app.includes('printColorSheet(highRes(),item.name)'));
+const css=await fs.readFile(path.join(project,'dist/style.css'),'utf8');
+assert.ok(css.includes('@page{size:A4 landscape;margin:10mm}'));
+console.log('PASS: 19 coloring pages and PDF present, flood fill barrier and recoloring tested, print styles present.');
